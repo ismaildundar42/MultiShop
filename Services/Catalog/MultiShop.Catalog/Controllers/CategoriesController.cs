@@ -18,13 +18,13 @@ namespace MultiShop.Catalog.Controllers
         [HttpGet]
         public async Task<IActionResult> CategoryList()
         {
-            var value = _categoryService.GetAllCategoryAsync();
+            var value = await _categoryService.GetAllCategoryAsync();
             return Ok(value);
         }
         [HttpGet("{id}")]
         public async Task<IActionResult> GetCategoryById(string id)
         {
-            var value = _categoryService.GetByIdCategoryAsync(id);
+            var value = await _categoryService.GetByIdCategoryAsync(id);
             return Ok(value);
         }
         [HttpPost]
