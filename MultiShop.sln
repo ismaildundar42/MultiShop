@@ -29,6 +29,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MultiShop.Order.Persistence
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MultiShop.Order.WebApi", "Services\Order\Presentation\MultiShop.Order.WebApi\MultiShop.Order.WebApi.csproj", "{F710B582-000E-4102-BF24-B4BF44D2E6FE}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "IdentityServer", "IdentityServer", "{780606E9-C8E9-4ED1-95B8-D17B35205A46}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MultiShop.IdentityServer", "IdentityServer\MultiShop.IdentityServer\MultiShop.IdentityServer.csproj", "{EA14094F-FB55-5ABC-1402-B4229C4AD0B1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -59,6 +63,10 @@ Global
 		{F710B582-000E-4102-BF24-B4BF44D2E6FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F710B582-000E-4102-BF24-B4BF44D2E6FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F710B582-000E-4102-BF24-B4BF44D2E6FE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EA14094F-FB55-5ABC-1402-B4229C4AD0B1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EA14094F-FB55-5ABC-1402-B4229C4AD0B1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EA14094F-FB55-5ABC-1402-B4229C4AD0B1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EA14094F-FB55-5ABC-1402-B4229C4AD0B1}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -76,6 +84,7 @@ Global
 		{F431694E-4BB4-46EE-9A32-FE63AD5C841D} = {DE9F9EE5-E84C-4AFA-BA84-8FD744B6639F}
 		{FAFF1A08-4583-4B59-8BC3-7FB972305F04} = {8A98927F-7E00-42F7-8E65-963176EEE2CE}
 		{F710B582-000E-4102-BF24-B4BF44D2E6FE} = {B016A9E9-B1A0-40F2-9006-D1C5D30C9474}
+		{EA14094F-FB55-5ABC-1402-B4229C4AD0B1} = {780606E9-C8E9-4ED1-95B8-D17B35205A46}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {C997D759-8F56-4FA8-8084-B8F0C0840048}
