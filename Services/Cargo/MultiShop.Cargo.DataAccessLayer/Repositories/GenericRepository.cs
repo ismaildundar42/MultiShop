@@ -1,4 +1,4 @@
-﻿using MultiShop.Cargo.DataAccessLayer.Abstract;
+using MultiShop.Cargo.DataAccessLayer.Abstract;
 using MultiShop.Cargo.DataAccessLayer.Concrete;
 using System;
 using System.Collections.Generic;
@@ -20,8 +20,11 @@ namespace MultiShop.Cargo.DataAccessLayer.Repositories
         public void Delete(int id)
         {
             var values = _context.Set<T>().Find(id);
-            _context.Set<T>().Remove(values);
-            _context.SaveChanges();
+            if (values != null)
+            {
+                _context.Set<T>().Remove(values);
+                _context.SaveChanges();
+            }
         }
 
         public List<T> GetAll()

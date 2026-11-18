@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,7 +10,7 @@ namespace MultiShop.Cargo.DtoLayer.Dtos.CargoDetailDto
     {
         public string SenderCustomer { get; set; }
         public string ReceiverCustomer { get; set; }
-        public int Barcode { get; set; }
+        public string Barcode { get; set; }
         public int CargoCompanyId { get; set; }
     }
 }

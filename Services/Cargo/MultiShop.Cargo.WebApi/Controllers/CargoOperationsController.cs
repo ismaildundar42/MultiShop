@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using MultiShop.Cargo.BusinessLayer.Abstract;
@@ -37,7 +37,7 @@ namespace MultiShop.Cargo.WebApi.Controllers
 
             return Ok("Kargo şirketi başarılı bir şekilde eklenmiştir!");
         }
-        [HttpDelete]
+        [HttpDelete("{id}")]
         public IActionResult RemoveCargoOperation(int id)
         {
             _cargoOperationService.TDelete(id);
