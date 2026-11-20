@@ -1,0 +1,30 @@
+﻿
+@{
+    Layout = null;
+}
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+@await Component.InvokeAsync("_HeadUiLayoutComponentPartial")
+
+<body>
+   
+    @await Component.InvokeAsync("_TopbarUiLayoutComponentPartial")
+
+    @await Component.InvokeAsync("_NavbarUiLayoutComponentPartial")
+
+    @RenderBody()
+    
+
+    @await Component.InvokeAsync("_FooterUiLayoutComponentPartial")
+
+    <a href="#" class="btn btn-primary back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+
+    @await Component.InvokeAsync("_ScriptsUiLayoutComponentPartial")
+    
+</body>
+
+</html>
