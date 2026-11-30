@@ -1,0 +1,66 @@
+﻿@model UpdateProductDto
+
+@{
+    ViewData["Title"] = "UpdateProduct";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<section class="content container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="chart-box" style="border-radius: 8px; padding: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.04);">
+
+                <form method="post">
+
+                    <input type="hidden" asp-for="ProductId" />
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label style="font-weight: 500; color: #34495e; margin-bottom: 8px; display: block;">Ürün Adı</label>
+                        <input type="text" class="form-control" asp-for="ProductName" placeholder="Ürün adını giriniz..." style="border-radius: 6px; height: 40px;" required />
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label style="font-weight: 500; color: #34495e; margin-bottom: 8px; display: block;">Ürün Fiyatı</label>
+                        <input type="text" class="form-control" asp-for="ProductPrice" placeholder="Ürün Fiyatını giriniz..." style="border-radius: 6px; height: 40px;" required />
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label style="font-weight: 500; color: #34495e; margin-bottom: 8px; display: block;">Ürün Görseli</label>
+                        <input type="text" class="form-control" asp-for="ProductImageUrl" placeholder="Ürün Görselini giriniz..." style="border-radius: 6px; height: 40px;" required />
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label style="font-weight: 500; color: #34495e; margin-bottom: 8px; display: block;">Ürün Kategorisi</label>
+                        @Html.DropDownListFor(x => x.CategoryId,
+                        (List<SelectListItem>)ViewBag.CategoryValues,
+                                                new
+                                                {
+                                                    @class = "form-control",
+                                                    style = "height: 44px; border-radius: 6px; padding: 8px 12px; line-height: 1.5; box-sizing: border-box;"
+                                                })
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label style="font-weight: 500; color: #34495e; margin-bottom: 8px; display: block;">
+                            Ürün Açıklaması
+                        </label>
+
+                        <textarea class="form-control"
+                                  asp-for="ProductDescription"
+                                  placeholder="Ürün açıklamasını giriniz..."
+                                  style="border-radius: 6px; min-height: 120px; resize: vertical;"
+                                  required></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 10px;">
+                        <button type="submit" class="btn btn-primary" style="border-radius: 6px; padding: 8px 20px;">Ürünü Güncelle</button>
+                        <a href="/Admin/Product/Index" class="btn btn-default" style="border-radius: 6px; padding: 8px 20px;">İptal</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+

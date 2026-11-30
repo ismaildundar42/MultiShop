@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "Index";
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+    int count = 0;
 }
 
 <section class="content container-fluid">
@@ -22,7 +23,6 @@
                             <tr>
                                 <th style="width: 240px; vertical-align: middle; font-weight: 600;"># ID</th>
                                 <th style="vertical-align: middle; font-weight: 600;">Kategori Adı</th>
-                                <th style="width: 200px; text-align: center; vertical-align: middle; font-weight: 600;">Ürünler</th>
                                 <th style="width: 110px; text-align: center; vertical-align: middle; font-weight: 600;">Sil</th>
                                 <th style="width: 120px; text-align: center; vertical-align: middle; font-weight: 600;">Güncelle</th>
                             </tr>
@@ -30,14 +30,10 @@
                         <tbody>
                             @foreach (var x in Model)
                             {
+                                count++;
                                 <tr>
-                                    <th scope="row" style="vertical-align: middle; font-family: monospace; font-size: 13px; color: #6c757d; font-weight: 500;">@x.CategoryId</th>
+                                    <th scope="row" style="vertical-align: middle; font-family: monospace; font-size: 13px; color: #6c757d; font-weight: 500;">@count</th>
                                     <td style="vertical-align: middle; font-weight: 500; color: #2c3e50;">@x.CategoryName</td>
-                                    <td style="text-align: center; vertical-align: middle;">
-                                        <a href="#" class="btn btn-warning btn-sm" style="border-radius: 4px; padding: 5px 12px; font-weight: 500;">
-                                            <i class="fa fa-list-ul" style="margin-right: 4px;"></i> Kategoriye Ait Ürünler
-                                        </a>
-                                    </td>
                                     <td style="text-align: center; vertical-align: middle;">
                                         <a href="/Admin/Category/DeleteCategory/@x.CategoryId" class="btn btn-danger btn-sm" style="border-radius: 4px; padding: 5px 12px; font-weight: 500;">
                                             <i class="fa fa-trash-o" style="margin-right: 4px;"></i> Sil
