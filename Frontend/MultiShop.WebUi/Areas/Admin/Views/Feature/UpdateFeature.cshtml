@@ -1,0 +1,38 @@
+@model UpdateFeatureDto
+@{
+    ViewData["Title"] = "UpdateFeature";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<section class="content container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="chart-box" style="border-radius: 8px; padding: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.04);">
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #f0f0f0; padding-bottom: 15px;">
+                </div>
+
+                <form method="post">
+                    <input type="hidden" asp-for="FeatureId" />
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label asp-for="Title" style="font-weight: 500; color: #34495e; margin-bottom: 8px; display: block;">Öne Çıkan Alan Başlığı</label>
+                        <input type="text" class="form-control" asp-for="Title" placeholder="Başlık giriniz..." style="border-radius: 6px; height: 40px;" required />
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label asp-for="Icon" style="font-weight: 500; color: #34495e; margin-bottom: 8px; display: block;">Öne Çıkan Alan İkonu</label>
+                        <input type="text" class="form-control" asp-for="Icon" placeholder="İkon class giriniz..." style="border-radius: 6px; height: 40px;" required />
+                    </div>
+
+                    <div style="display: flex; gap: 10px;">
+                        <button type="submit" class="btn btn-primary" style="border-radius: 6px; padding: 8px 20px;">Öne Çıkan Alanı Güncelle</button>
+                        <a href="/Admin/Feature/Index" class="btn btn-default" style="border-radius: 6px; padding: 8px 20px;">İptal</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</section>
+
