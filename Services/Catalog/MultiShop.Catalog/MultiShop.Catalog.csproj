@@ -19,6 +19,7 @@
     <Folder Include="Dtos\FeatureDtos\" />
     <Folder Include="Dtos\SpecialOfferDtos\" />
     <Folder Include="Services\FeatureServices\" />
+    <Folder Include="Services\AboutServices\" />
     <Folder Include="Services\OfferDiscountServices\" />
   </ItemGroup>
 

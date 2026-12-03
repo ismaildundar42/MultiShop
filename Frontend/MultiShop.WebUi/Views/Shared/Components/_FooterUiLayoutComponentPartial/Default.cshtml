@@ -1,14 +1,19 @@
-﻿
+
+
+@model List<ResultAboutDto>
 
 <div class="container-fluid bg-dark text-secondary mt-5 pt-5">
     <div class="row px-xl-5 pt-5">
-        <div class="col-lg-4 col-md-12 mb-5 pr-3 pr-xl-5">
-            <h5 class="text-secondary text-uppercase mb-4">Bize Ulaşın</h5>
-            <p class="mb-4">Kaliteli ürünleri, avantajlı fiyatlarla sizlerle buluşturuyoruz. Alışveriş deneyiminizi kolaylaştırmak ve memnuniyetinizi sağlamak için her zaman yanınızdayız.</p>
-            <p class="mb-2"><i class="fa fa-map-marker-alt text-primary mr-3"></i>İstanbul, Türkiye</p>
-            <p class="mb-2"><i class="fa fa-envelope text-primary mr-3"></i>info@example.com</p>
-            <p class="mb-0"><i class="fa fa-phone-alt text-primary mr-3"></i>+90 555 555 55 55</p>
-        </div>
+        @foreach (var x in Model)
+        {
+            <div class="col-lg-4 col-md-12 mb-5 pr-3 pr-xl-5">
+                <h5 class="text-secondary text-uppercase mb-4">Bize Ulaşın</h5>
+                <p class="mb-4">@x.Description</p>
+                <p class="mb-2"><i class="fa fa-map-marker-alt text-primary mr-3"></i>@x.Address</p>
+                <p class="mb-2"><i class="fa fa-envelope text-primary mr-3"></i>@x.Email</p>
+                <p class="mb-0"><i class="fa fa-phone-alt text-primary mr-3"></i>@x.Phone</p>
+            </div>
+        }
         <div class="col-lg-8 col-md-12">
             <div class="row">
                 <div class="col-md-4 mb-5">
