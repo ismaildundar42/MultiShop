@@ -20,6 +20,11 @@
                         <input type="text" class="form-control" asp-for="CategoryName" placeholder="Kategori adını giriniz..." style="border-radius: 6px; height: 40px;" required />
                     </div>
 
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label style="font-weight: 500; color: #34495e; margin-bottom: 8px; display: block;">Kategori Görseli</label>
+                        <input type="text" class="form-control" asp-for="ImageUrl" placeholder="Kategori göreslini giriniz..." style="border-radius: 6px; height: 40px;" required />
+                    </div>
+
                     <div style="display: flex; gap: 10px;">
                         <button type="submit" class="btn btn-primary" style="border-radius: 6px; padding: 8px 20px;">Kategoriyi Güncelle</button>
                         <a href="/Admin/Category/Index" class="btn btn-default" style="border-radius: 6px; padding: 8px 20px;">İptal</a>
