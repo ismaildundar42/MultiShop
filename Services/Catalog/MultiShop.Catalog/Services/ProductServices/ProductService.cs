@@ -55,6 +55,18 @@ namespace MultiShop.Catalog.Services.ProductServices
             return _mapper.Map<List<ResultProductWithCategoryDto>>(values);
         }
 
+        public async Task<List<ResultProductWithCategoryDto>> GetProductWithCategoryByCategoryIdAsync(string categoryId)
+        {
+            var values = await _productCollection.Find(x => x.CategoryId == categoryId).ToListAsync();
+            var category = await _categoryCollection.Find<Category>(x => x.CategoryId == categoryId).FirstOrDefaultAsync();
+
+            foreach (var x in values)
+            {
+                x.Category = category;
+            }
+            return _mapper.Map<List<ResultProductWithCategoryDto>>(values);
+        }
+
         public async Task UpdateProductAsync(UpdateProductDto updateProductDto)
         {
             var values = _mapper.Map<Product>(updateProductDto);
