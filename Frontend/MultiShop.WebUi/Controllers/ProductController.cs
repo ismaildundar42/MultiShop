@@ -9,8 +9,9 @@ namespace MultiShop.WebUi.Controllers
             ViewBag.ID = id;
             return View();
         }
-        public IActionResult ProductDetail()
+        public IActionResult ProductDetail(string id)
         {
+            ViewBag.ID = id;
             return View();
         }
     }

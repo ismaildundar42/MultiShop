@@ -24,9 +24,10 @@
                                 <th style="width: 80px; vertical-align: middle; font-weight: 600;"># ID</th>
                                 <th style="vertical-align: middle; font-weight: 600;">Ürün Adı</th>
                                 <th style="width: 150px; text-align: center; vertical-align: middle; font-weight: 600;">Ürün Fiyatı</th>
-                                <th style="width: 150px; text-align: center; vertical-align: middle; font-weight: 600;">Ürün Category</th>
+                                <th style="width: 150px; text-align: center; vertical-align: middle; font-weight: 600;">Ürün Kategori</th>
                                 <th style="width: 110px; text-align: center; vertical-align: middle; font-weight: 600;">Sil</th>
                                 <th style="width: 120px; text-align: center; vertical-align: middle; font-weight: 600;">Güncelle</th>
+                                <th style="width: 150px; text-align: center; vertical-align: middle; font-weight: 600;">Ürün Görselleri</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -46,7 +47,7 @@
                                         @x.ProductPrice.ToString("N2") ₺
                                     </td>
 
-                                    <td style="vertical-align: middle; font-weight: 500; color: #2c3e50;">
+                                    <td style="text-align: center; vertical-align: middle; font-weight: 500; color: #2c3e50;">
                                         @x.Category.CategoryName
                                     </td>
 
@@ -61,6 +62,12 @@
                                             <i class="fa fa-pencil" style="margin-right: 4px;"></i> Güncelle
                                         </a>
                                     </td>
+
+                                    <td style="text-align: center; vertical-align: middle;">
+                                        <a href="/Admin/ProductImage/ProductImageDetail/@x.ProductId" class="btn btn-warning btn-sm" style="border-radius: 4px; padding: 5px 12px; font-weight: 500; background-color: #f39c12; border-color: #e67e22; color: #fff;">
+                                            <i class="fa fa-picture-o" style="margin-right: 4px;"></i> Görseller
+                                        </a>
+                                    </td>
                                 </tr>
                             }
                         </tbody>
@@ -71,4 +78,3 @@
         </div>
     </div>
 </section>
-
