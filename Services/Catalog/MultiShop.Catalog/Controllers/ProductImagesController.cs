@@ -21,6 +21,12 @@ namespace MultiShop.Catalog.Controllers
             var value = await _productImageService.GetAllProductImageAsync();
             return Ok(value);
         }
+        [HttpGet("ProductImagesByProductId")]
+        public async Task<IActionResult> ProductImagesByProductId(string id)
+        {
+            var value = await _productImageService.GetByProductIdProductImageAsync(id);
+            return Ok(value);
+        }
         [HttpGet("{id}")]
         public async Task<IActionResult> GetProductImageById(string id)
         {
