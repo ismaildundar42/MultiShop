@@ -1,0 +1,59 @@
+@model UpdateUserCommentDto
+@{
+    ViewData["Title"] = "UpdateComment";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<section class="content container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="chart-box" style="border-radius: 8px; padding: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.04);">
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #f0f0f0; padding-bottom: 15px;">
+                </div>
+
+                <form method="post">
+                    <input type="hidden" asp-for="UserCommentId" />
+                    <input type="hidden" asp-for="ProductId" />
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label asp-for="NameSurname" style="font-weight: 500; color: #34495e; margin-bottom: 8px; display: block;">Kullanıcı Adı Soyadı</label>
+                        <input type="text" class="form-control" asp-for="NameSurname" placeholder="Ad soyad giriniz..." style="border-radius: 6px; height: 40px;" required />
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label asp-for="ImageUrl" style="font-weight: 500; color: #34495e; margin-bottom: 8px; display: block;">Kullanıcı Görseli</label>
+                        <input type="text" class="form-control" asp-for="ImageUrl" placeholder="Görsel URL giriniz..." style="border-radius: 6px; height: 40px;" required />
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label asp-for="Email" style="font-weight: 500; color: #34495e; margin-bottom: 8px; display: block;">Email Adresi</label>
+                        <input type="email" class="form-control" asp-for="Email" placeholder="Email adresini giriniz..." style="border-radius: 6px; height: 40px;" required />
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label asp-for="Rating" style="font-weight: 500; color: #34495e; margin-bottom: 8px; display: block;">Kullanıcı Puanı</label>
+                        <input type="number" class="form-control" asp-for="Rating" placeholder="Puan giriniz..." style="border-radius: 6px; height: 40px;" required />
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label asp-for="CreatedDate" style="font-weight: 500; color: #34495e; margin-bottom: 8px; display: block;">Yorum Tarihi</label>
+                        <input type="date" class="form-control" asp-for="CreatedDate" style="border-radius: 6px; height: 40px;" required />
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label asp-for="CommentDetail" style="font-weight: 500; color: #34495e; margin-bottom: 8px; display: block;">Yorum</label>
+                        <textarea rows="4" class="form-control" asp-for="CommentDetail" placeholder="Yorum detayını giriniz..." style="border-radius: 6px;" required></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 10px;">
+                        <button type="submit" class="btn btn-primary" style="border-radius: 6px; padding: 8px 20px;">Yorumu Güncelle</button>
+                        <a href="/Admin/Comment/Index" class="btn btn-default" style="border-radius: 6px; padding: 8px 20px;">İptal</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</section>
+
