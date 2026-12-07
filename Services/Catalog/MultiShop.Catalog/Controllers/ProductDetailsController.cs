@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using MultiShop.Catalog.Dtos.ProductDetailDtos;
 using MultiShop.Catalog.Services.ProductDetailServices;
@@ -25,6 +25,12 @@ namespace MultiShop.Catalog.Controllers
         public async Task<IActionResult> GetProductDetailById(string id)
         {
             var value = await _productDetailService.GetByIdProductDetailAsync(id);
+            return Ok(value);
+        }
+        [HttpGet("GetProductDetailByProductId")]
+        public async Task<IActionResult> GetProductDetailByProductId(string id)
+        {
+            var value = await _productDetailService.GetByProductIdProductDetailAsync(id);
             return Ok(value);
         }
         [HttpPost]
