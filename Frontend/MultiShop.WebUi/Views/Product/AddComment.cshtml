@@ -1,0 +1,77 @@
+﻿@model List<ResultUserCommentDto>
+
+<div class="tab-pane fade" id="tab-pane-3">
+    <div class="row">
+        <div class="col-md-6">
+            <h4 class="mb-4">"Ürün Adı" için @(Model?.Count ?? 0) Değerlendirme</h4>
+            @if (Model != null)
+            {
+                @foreach (var x in Model)
+                {
+                    var parts = (x.NameSurname ?? "").Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                    var initials = parts.Length >= 2
+                    ? $"{parts[0][0]}{parts[parts.Length - 1][0]}".ToUpper()
+                    : (parts.Length == 1 ? parts[0][0].ToString().ToUpper() : "?");
+
+                    <div class="media mb-4">
+                        <div class="rounded-circle bg-primary text-dark d-flex align-items-center justify-content-center font-weight-bold mr-3 mt-1"
+                             style="width: 45px; height: 45px; min-width: 45px; font-size: 16px;">
+                            @initials
+                        </div>
+                        <div class="media-body">
+                            <h6>@x.NameSurname<small> - <i>@x.CreatedDate.ToShortDateString()</i></small></h6>
+
+                            <div class="text-primary mb-2">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    if (i <= x.Rating)
+                                    {
+                                        <i class="fas fa-star"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="far fa-star"></i>
+                                    }
+                                }
+                            </div>
+                            <p>@x.CommentDetail</p>
+                        </div>
+                    </div>
+                }
+            }
+
+        </div>
+        <div class="col-md-6">
+            <h4 class="mb-4">Değerlendirme Yapın</h4>
+            <small>E-posta adresiniz yayımlanmayacaktır. Zorunlu alanlar * ile işaretlenmiştir.</small>
+            <div class="d-flex my-3">
+                <p class="mb-0 mr-2">Puanınız * :</p>
+                <div class="text-primary">
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <i class="far fa-star"></i>
+                </div>
+            </div>
+            <form method="post">
+                <div class="form-group">
+                    <label for="CommentDetail">Yorumunuz *</label>
+                    <textarea id="CommentDetail" name="CommentDetail" cols="30" rows="5" class="form-control" placeholder="Ürün hakkındaki düşüncelerinizi yazınız..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="NameSurname">Adınız Soyadınız *</label>
+                    <input type="text" class="form-control" id="NameSurname" name="NameSurname" placeholder="Adınız ve soyadınız" required>
+                </div>
+                <div class="form-group">
+                    <label for="Email">E-posta Adresiniz *</label>
+                    <input type="email" class="form-control" id="Email" name="Email" placeholder="ornek@email.com" required>
+                </div>
+                <div class="form-group mb-0">
+                    <input type="submit" value="Yorumu Gönder" class="btn btn-primary px-3">
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
