@@ -1,4 +1,4 @@
-﻿@model List<ResultProductDto>
+@model List<ResultProductDto>
 
 @{
     ViewData["Title"] = "Ürün Listesi";
@@ -26,6 +26,7 @@
                                 <th style="width: 150px; text-align: center; vertical-align: middle; font-weight: 600;">Ürün Fiyatı</th>
                                 <th style="width: 110px; text-align: center; vertical-align: middle; font-weight: 600;">Sil</th>
                                 <th style="width: 120px; text-align: center; vertical-align: middle; font-weight: 600;">Güncelle</th>
+                                <th style="width: 170px; text-align: center; vertical-align: middle; font-weight: 600;">Açıklama ve Bilgi</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -54,6 +55,12 @@
                                     <td style="text-align: center; vertical-align: middle;">
                                         <a href="/Admin/Product/UpdateProduct/@x.ProductId" class="btn btn-info btn-sm" style="border-radius: 4px; padding: 5px 12px; font-weight: 500; background-color: #3498db; border-color: #2980b9; color: #fff;">
                                             <i class="fa fa-pencil" style="margin-right: 4px;"></i> Güncelle
+                                        </a>
+                                    </td>
+
+                                    <td style="text-align: center; vertical-align: middle;">
+                                        <a href="/Admin/ProductDetail/UpdateProductDetail/@x.ProductId" class="btn btn-default btn-sm" style="border-radius: 4px; padding: 5px 12px; font-weight: 500; background-color: #8e44ad; border-color: #7d3c98; color: #fff;">
+                                            <i class="fa fa-info-circle" style="margin-right: 4px;"></i> Detaylar
                                         </a>
                                     </td>
                                 </tr>
